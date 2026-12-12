@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Positive energy</title>
+<meta name="claude:search" content="A bright, scrollable one-page website about spreading positive energy through small everyday kindness. Visitors scroll through a sunny hero, a short introduction to Lejla, why kindness matters, a list of small kind habits, and a button that suggests a kind act for today. It looks like a warm illustrated poster in sunshine yellow, coral and deep plum.">
+<meta name="description" content="Positive energy: small everyday kindness that makes the world a better place.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@500;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--sun:#ffc531;--coral:#ff6b57;--plum:#3b1240;--cream:#fff8e6;
+--bg:light-dark(#fff8e6,#22091f);--ink:light-dark(#3b1240,#fff3df);--soft:light-dark(#6b3d63,#f0cfe0);
+--card:light-dark(#ffffff,#341230)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{scroll-behavior:smooth;scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 Nunito,system-ui,sans-serif;overflow-x:clip}
+h1,h2,h3{font-family:Fredoka,Nunito,sans-serif;line-height:1.05;margin:0 0 .4em}
+h2{font-size:clamp(32px,5vw,52px)}
+h3{font-size:22px;line-height:1.2}
+p{margin:0 0 1em;max-width:62ch}
+a{color:inherit}
+.wrap{max-width:1240px;margin:0 auto;padding:0 clamp(16px,4vw,40px)}
+section{padding:clamp(64px,10vw,120px) 0}
+
+nav{position:sticky;top:0;z-index:5;background:var(--sun);color:var(--plum)}
+nav .wrap{display:flex;align-items:center;gap:20px;min-height:60px;flex-wrap:wrap}
+nav b{font-family:Fredoka;font-size:22px;margin-right:auto}
+nav a{text-decoration:none;font-weight:700;padding:10px 4px}
+nav a:hover{text-decoration:underline}
+@media(max-width:640px){nav .links{display:none}}
+
+.hero{background:var(--sun);color:var(--plum);padding:clamp(32px,6vw,72px) 0 0;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:32px;align-items:center}
+.hero h1{font-size:clamp(52px,9vw,112px);font-weight:700}
+.hero p{font-size:20px}
+.btn{display:inline-block;background:var(--plum);color:#fff;font:600 18px Fredoka,sans-serif;padding:14px 26px;border-radius:999px;border:0;cursor:pointer;text-decoration:none;min-height:48px}
+.btn:hover{background:var(--coral)}
+.btn:focus-visible,a:focus-visible{outline:3px solid var(--coral);outline-offset:3px}
+.art svg{width:100%;height:auto;display:block}
+@media(max-width:800px){.hero .wrap{grid-template-columns:1fr}.art{max-width:440px;margin:0 auto}}
+.wave{display:block;width:100%;height:60px;color:var(--bg)}
+
+.about .wrap{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.3fr);gap:48px;align-items:start}
+@media(max-width:800px){.about .wrap{grid-template-columns:1fr}}
+blockquote{margin:0;font:600 clamp(24px,3.2vw,34px)/1.3 Fredoka,sans-serif;color:var(--coral)}
+blockquote footer{font:400 16px Nunito,sans-serif;color:var(--soft);margin-top:14px}
+
+.why{background:var(--coral);color:#fff}
+.why .grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:28px;margin-top:40px}
+@media(max-width:800px){.why .grid{grid-template-columns:1fr}}
+.why .grid div{border-top:3px solid #fff;padding-top:18px}
+.why big{display:block;font:700 44px Fredoka,sans-serif;line-height:1}
+
+.habits ul{list-style:none;padding:0;margin:40px 0 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(260px,1fr));gap:20px}
+.habits li{background:var(--card);border-radius:24px;padding:26px;box-shadow:0 6px 0 var(--sun)}
+.habits li svg{width:44px;height:44px;margin-bottom:10px}
+.habits li p{margin:0;color:var(--soft)}
+
+.today{background:var(--plum);color:#fff3df;text-align:center}
+.today .wrap{display:flex;flex-direction:column;align-items:center}
+.today p{margin-inline:auto}
+#idea{font:600 clamp(26px,4vw,40px)/1.25 Fredoka,sans-serif;color:var(--sun);min-height:3.2em;display:flex;align-items:center;justify-content:center;max-width:26ch;margin:24px auto}
+.today .btn{background:var(--sun);color:var(--plum)}
+.today .btn:hover{background:var(--coral);color:#fff}
+
+.spread{background:var(--sun);color:var(--plum)}
+.spread ol{padding:0;list-style:none;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin:36px 0 0}
+@media(max-width:800px){.spread ol{grid-template-columns:1fr}}
+.spread li{font-size:18px}
+.spread li strong{display:block;font:700 24px Fredoka,sans-serif}
+footer.site{background:var(--plum);color:#f0cfe0;padding:28px 0;font-size:15px}
+footer.site .wrap{display:flex;justify-content:space-between;flex-wrap:wrap;gap:12px}
+
+.rays{transform-origin:200px 200px;animation:spin 40s linear infinite}
+@keyframes spin{to{transform:rotate(360deg)}}
+.reveal{opacity:0;transform:translateY(24px);transition:opacity .7s,transform .7s}
+.reveal.in{opacity:1;transform:none}
+@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}.rays{animation:none}.reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+
+<nav><div class="wrap"><b>Positive energy</b><span class="links"><a href="#about">About</a> <a href="#why">Why</a> <a href="#habits">Habits</a> <a href="#today">Today</a></span></div></nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <h1>Positive energy</h1>
+      <p>Small kindness, every day. A smile, a hello, a moment in the supermarket. That is how we make the world a better place.</p>
+      <a class="btn" href="#habits">Start with one small habit</a>
+    </div>
+    <div class="art" aria-hidden="true">
+      <svg viewBox="0 0 400 400">
+        <g class="rays" fill="#ff6b57">
+          <path d="M200 0l14 70h-28z"/><path d="M200 400l14-70h-28z"/><path d="M0 200l70-14v28z"/><path d="M400 200l-70-14v28z"/>
+          <path d="M59 59l60 40-20 20z"/><path d="M341 341l-60-40 20-20z"/><path d="M341 59l-40 60-20-20z"/><path d="M59 341l40-60 20 20z"/>
+        </g>
+        <circle cx="200" cy="200" r="118" fill="#fff8e6"/>
+        <circle cx="200" cy="200" r="100" fill="#ff9f43"/>
+        <circle cx="165" cy="185" r="10" fill="#3b1240"/><circle cx="235" cy="185" r="10" fill="#3b1240"/>
+        <circle cx="145" cy="220" r="14" fill="#ff6b57" opacity=".6"/><circle cx="255" cy="220" r="14" fill="#ff6b57" opacity=".6"/>
+        <path d="M160 230q40 40 80 0" stroke="#3b1240" stroke-width="9" fill="none" stroke-linecap="round"/>
+        <path d="M330 110c0-12 18-12 18 0 0-12 18-12 18 0 0 14-18 24-18 24s-18-10-18-24z" fill="#3b1240"/>
+        <path d="M40 300c0-9 13-9 13 0 0-9 13-9 13 0 0 10-13 18-13 18s-13-8-13-18z" fill="#3b1240"/>
+        <path d="M60 80c0-7 10-7 10 0 0-7 10-7 10 0 0 8-10 14-10 14s-10-6-10-14z" fill="#fff8e6"/>
+      </svg>
+    </div>
+  </div>
+  <svg class="wave" viewBox="0 0 1200 60" preserveAspectRatio="none"><path d="M0 30q150-30 300 0t300 0 300 0 300 0V60H0z" fill="currentColor"/></svg>
+</header>
+
+<section class="about" id="about">
+  <div class="wrap reveal">
+    <div>
+      <h2>Hi, I am Lejla</h2>
+      <p>I am a very positive, energetic person, and this website is about one thing: how we can make this world a better place.</p>
+      <p>Not with big plans. Just with more kindness to one another.</p>
+    </div>
+    <blockquote>
+      “How can we be more kind to the people we see during the day? Simple, small moments, like greeting each other or seeing each other in the supermarket. Just small habits that make the world a better place.”
+      <footer>Lejla</footer>
+    </blockquote>
+  </div>
+</section>
+
+<section class="why" id="why">
+  <div class="wrap reveal">
+    <h2>Why small kindness matters</h2>
+    <p>Most of our day is made of tiny moments with people we barely know. Each one is a chance to pass on a little positive energy.</p>
+    <div class="grid">
+      <div><big>1 smile</big><p>costs nothing and can change how someone feels for the rest of their day.</p></div>
+      <div><big>1 hello</big><p>turns a stranger in the queue into a person you actually see.</p></div>
+      <div><big>1 habit</big><p>repeated every day adds up to a kinder street, a kinder town, a kinder world.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="habits" id="habits">
+  <div class="wrap reveal">
+    <h2>Small habits, big energy</h2>
+    <p>Pick one. Try it today. No planning, no cost, just you and the people around you.</p>
+    <ul id="list"></ul>
+  </div>
+</section>
+
+<section class="today" id="today">
+  <div class="wrap reveal">
+    <h2>Your kind act for today</h2>
+    <p>Not sure where to start? Let the sunshine pick one for you.</p>
+    <div id="idea" aria-live="polite">Say good morning to someone you usually walk past.</div>
+    <button class="btn" id="next" type="button">Give me another one</button>
+  </div>
+</section>
+
+<section class="spread" id="spread">
+  <div class="wrap reveal">
+    <h2>Spread the positive energy</h2>
+    <p>Kindness is contagious. When you pass it on, it keeps going.</p>
+    <ol>
+      <li><strong>Notice</strong>Look up from your phone and see the people around you.</li>
+      <li><strong>Act</strong>Do one small kind thing. A smile is enough.</li>
+      <li><strong>Pass it on</strong>Tell a friend about this page and ask them to try it too.</li>
+    </ol>
+  </div>
+</section>
+
+<footer class="site"><div class="wrap"><span>Positive energy, by Lejla</span><span>Be kind today. Then do it again tomorrow.</span></div></footer>
+
+<script>
+{
+const icon=c=>`<svg viewBox="0 0 44 44" aria-hidden="true"><circle cx="22" cy="22" r="20" fill="${c}"/><path d="M14 25q8 9 16 0" stroke="#3b1240" stroke-width="3" fill="none" stroke-linecap="round"/><circle cx="16" cy="18" r="2.5" fill="#3b1240"/><circle cx="28" cy="18" r="2.5" fill="#3b1240"/></svg>`;
+const habits=[
+ ["Greet people","Say hello or good morning to the people you pass, the bus driver, your neighbour, the cashier."],
+ ["Smile in the supermarket","Make eye contact and smile at someone in the aisle or the queue. It is a tiny moment, and it counts."],
+ ["Let someone go first","Only a few items? Let them skip ahead of you in line, or hold the door a second longer."],
+ ["Really listen","When someone talks to you, put the phone away and give them your full attention."],
+ ["Say thank you, out loud","Thank the people who help you, by name if you can. Waiters, cleaners, colleagues."],
+ ["Give a real compliment","Tell someone what you honestly like about them or what they did. Mean it."],
+ ["Check in on someone","Send a short message to a friend you have not heard from in a while: thinking of you."],
+ ["Offer a hand","Carry a bag, help with a stroller, give directions. Small help, big difference."]
+];
+const colors=["#ffc531","#ff9f43","#ff6b57"];
+document.getElementById('list').innerHTML=habits.map((h,i)=>`<li>${icon(colors[i%3])}<h3>${h[0]}</h3><p>${h[1]}</p></li>`).join('');
+
+const ideas=[
+ "Say good morning to someone you usually walk past.",
+ "Smile at the cashier and ask how their day is going.",
+ "Let the person behind you in the queue go first.",
+ "Send a friend a message just to say you appreciate them.",
+ "Give someone an honest compliment.",
+ "Hold the door open and wait a moment longer.",
+ "Thank someone whose work usually goes unnoticed.",
+ "Help a neighbour carry their shopping.",
+ "Leave a kind note for a colleague or family member.",
+ "Listen to someone without checking your phone once."
+];
+let n=0;
+const idea=document.getElementById('idea');
+document.getElementById('next').addEventListener('click',()=>{
+ let k;do{k=Math.floor(Math.random()*ideas.length)}while(k===n);
+ n=k;idea.textContent=ideas[k];
+});
+
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add('in');io.unobserve(e.target)}}),{threshold:.15});
+document.querySelectorAll('.reveal').forEach(el=>io.observe(el));
+}
+</script>
+</body>
+</html>
